@@ -1,0 +1,101 @@
+<div class="card">
+  <p-table
+    [value]="persons"
+    [paginator]="true"
+    [rows]="5"
+    [tableStyle]="{ 'min-width': '50rem' }"
+    [rowsPerPageOptions]="[5, 10, 20]"
+  >
+    <ng-template #caption>
+      <div class="text-end pb-4">
+        <p-button icon="pi pi-external-link" label="crear" />
+      </div>
+    </ng-template>
+
+    <ng-template #header>
+      <tr>
+        <th style="width: 20%">Nombre</th>
+        <th style="width: 20%">Correo</th>
+        <th style="width: 20%">Teléfono</th>
+        <th style="width: 20%">Dirección</th>
+        <th style="width: 10%">Rol</th>
+        <th style="width: 10%"></th>
+        <th style="width: 10%"></th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-person>
+      <tr>
+        <td>{{ person.name }}</td>
+        <td>{{ person.email }}</td>
+        <td>{{ person.phone }}</td>
+        <td>{{ person.address }}</td>
+        <td>{{ person.user?.role }}</td>
+        <td><i class="pi pi-pencil" style="color: blue" (click)="onEditPerson(person)"></i></td>
+        <td><i class="pi pi-trash" style="color: red; cursor: pointer"></i></td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<!-- Dialog Update -->
+<div class="card flex justify-center">
+  <p-dialog
+    header="Editar Persona"
+    [modal]="true"
+    [(visible)]="visible"
+    [style]="{ width: '30rem' }"
+  >
+    <form [formGroup]="formEdit" class="flex flex-col gap-4">
+      <div class="card flex flex-wrap justify-center items-end gap-4 m-4">
+        <p-floatlabel variant="on">
+          <input pInputText id="on_label" autocomplete="off" formControlName="name" />
+          <label for="on_label">Nombre</label>
+        </p-floatlabel>
+
+        <p-floatlabel variant="on">
+          <input pInputText id="on_label" autocomplete="off" formControlName="email" />
+          <label for="on_label">Correo</label>
+        </p-floatlabel>
+
+        <p-floatlabel variant="on">
+          <input pInputText id="on_label" autocomplete="off" formControlName="phone" />
+          <label for="on_label">Teléfono</label>
+        </p-floatlabel>
+
+        <p-floatlabel variant="on">
+          <input pInputText id="on_label" autocomplete="off" formControlName="address" />
+          <label for="on_label">Dirección</label>
+        </p-floatlabel>
+
+        <div formGroupName="user" class="flex flex-col gap-4">
+          <p-floatlabel variant="on">
+            <input pInputText id="on_label" autocomplete="off" formControlName="username" />
+            <label for="on_label">Usuario</label>
+          </p-floatlabel>
+
+          <p-floatlabel variant="on">
+            <select pInputText formControlName="role">
+              <option value="" disabled selected></option>
+              <!-- Opcional: placeholder inicial -->
+              <option value="ROOT">ADMIN</option>
+              <option value="CLIENT">CLIENTE</option>
+              <option value="VETERINARIAN">VETERINARIO</option>
+            </select>
+          </p-floatlabel>
+
+          <div class="flex items-center justify-between">
+          <label class="flex items-center">
+            <input type="checkbox" class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"/>
+            <span class="ml-2 text-sm text-gray-600">Status</span>
+          </label>
+        </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="flex justify-end gap-2 pt-4">
+      <p-button label="Cancelar" severity="secondary" (click)="visible = false" />
+      <p-button label="Guardar" (click)="updatePerson()" />
+    </div>
+  </p-dialog>
+</div>

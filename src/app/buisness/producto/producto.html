@@ -1,0 +1,93 @@
+<!-- <a href="#" class="group block overflow-hidden">
+  <div class="relative h-[200px] sm:h-[450px]">
+    <img src="../../../public/image/image1.png" alt="" class="absolute inset-0 h-full w-full object-cover opacity-100 group-hover:opacity-0">
+
+    <img src="../../../public/image/image2.png" alt="" class="absolute inset-0 h-full w-full object-cover opacity-0 group-hover:opacity-100">
+  </div>
+
+  <div class="relative bg-white pt-3">
+    <h3 class="text-sm text-gray-700 group-hover:underline group-hover:underline-offset-4">
+      Limited Edition Sports Trainer
+    </h3>
+
+    <p class="mt-1.5 tracking-wide text-gray-900">$189.99</p>
+  </div>
+</a> -->
+<p-toast></p-toast>
+<p-confirmDialog></p-confirmDialog>
+<div class="card">
+  <p-table
+    [value]="product"
+    [paginator]="true"
+    [rows]="5"
+    [tableStyle]="{ 'min-width': '50rem' }"
+    [rowsPerPageOptions]="[5, 10, 20]"
+  >
+    <ng-template #caption>
+      <div class="text-end pb-4">
+        <p-button icon="pi pi-external-link" label="crear" (click)="showCreate()"  />
+      </div>
+    </ng-template>
+
+    <ng-template #header>
+      <tr>
+        <th style="width: 20%">Producto</th>
+        <th style="width: 20%">Descripcion</th>
+        <th style="width: 20%">Stock</th>
+        <th style="width: 10%"></th>
+        <th style="width: 10%"></th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-product>
+      <tr>
+        <td>{{ product.productName }}</td>
+        <td>{{ product.description }}</td>
+        <td>{{ product.stock }}</td>
+        <td><i class="pi pi-pencil" style="color: blue" (click)="showEdit(product)"></i></td>
+        <td><i class="pi pi-trash" style="color: red; cursor: pointer" (click)="onDelete(product.id)"></i></td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+
+<!-- Dialog Update, Create -->
+
+<div class="card flex justify-center">
+  <p-dialog
+    [header]="isEdit ? 'Editar Producto' : 'Crear Producto'"
+    [modal]="true"
+    [(visible)]="visible"
+    [style]="{ width: '30rem' }"
+  >
+    <form [formGroup]="formCreate" class="flex flex-col gap-4">
+      <div class="card flex flex-wrap justify-center items-end gap-4 m-4">
+        <p-floatlabel variant="on">
+          <input pInputText id="on_label" autocomplete="off" formControlName="productName" [invalid]="isInvalid('productName')" />
+          <label for="on_label">Producto</label>
+          @if (isInvalid('productName')) {
+          <p-message severity="error" size="small" variant="simple">Product is required.</p-message>}
+        </p-floatlabel>
+
+        <p-floatlabel variant="on">
+          <input pInputText id="on_label" autocomplete="off" formControlName="description" [invalid]="isInvalid('description')" />
+          <label for="on_label">Descripcion</label>
+          @if (isInvalid('description')) {
+          <p-message severity="error" size="small" variant="simple">Description is required.</p-message>}
+        </p-floatlabel>
+
+        <p-floatlabel variant="on">
+          <input pInputText id="on_label" autocomplete="off" formControlName="stock" [invalid]="isInvalid('description')" />
+          <label for="on_label">Stock</label>
+          @if (isInvalid('stock')) {
+          <p-message severity="error" size="small" variant="simple">Stock is required.</p-message>}
+        </p-floatlabel>
+      </div>
+    </form>
+
+    <div class="flex justify-end gap-2 pt-4">
+      <p-button label="Cancelar" severity="secondary" (click)="visible = false" />
+      <p-button label="Guardar" (onClick)="onSubmit()" [disabled]="saving"/>
+    </div>
+  </p-dialog>
+</div>

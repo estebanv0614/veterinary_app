@@ -1,0 +1,80 @@
+<div class="min-h-screen bg-gray-300 flex items-center justify-center p-4">
+  <div class="max-w-md w-full bg-gray-200 rounded-xl shadow-lg p-8">
+    <a href="#">
+      <h2 class="text-2xl font-bold text-gray-900 mb-2 text-center">Welcome register</h2>
+    </a>
+    <p-toast />
+    <div class="card flex justify-center p-6">
+      <form [formGroup]="exampleForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-4 w-full sm:w-56">
+        <div class="flex flex-col gap-1">
+          <p-floatlabel variant="on">
+            <input pInputText type="text" id="name" formControlName="name"[invalid]="isInvalid('name')"/>
+            <label for="nombre">Nombre</label>
+            @if (isInvalid('name')) {
+          <p-message severity="error" size="small" variant="simple">Name is required.</p-message>}</p-floatlabel>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <p-floatlabel variant="on">
+            <input pInputText type="email" id="email" formControlName="email" [invalid]="isInvalid('email')"/>
+            <label for="on_label">Email</label>
+            @if (isInvalid('email')) { @if (exampleForm.get('email')?.errors?.['required']) {
+              <p-message severity="error" size="small" variant="simple">Email is required.</p-message>
+            } @if (exampleForm.get('email')?.errors?.['email']) {
+              <p-message severity="error" size="small" variant="simple">Please enter a valid email.</p-message>}}
+          </p-floatlabel>
+        </div>
+
+
+        <div class="flex flex-col gap-1">
+          <p-floatlabel variant="on">
+            <input pInputText type="text" id="phone" formControlName="phone"[invalid]="isInvalid('phone')"/>
+            <label for="apellido">Telefono</label>
+            @if (isInvalid('phone')) {
+            <p-message severity="error" size="small" variant="simple">phone is required.</p-message>}
+          </p-floatlabel>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <p-floatlabel variant="on">
+            <input pInputText type="text" id="address" formControlName="address"[invalid]="isInvalid('address')"/>
+            <label for="apellido">Direccion</label>
+            @if (isInvalid('address')) {
+            <p-message severity="error" size="small" variant="simple">address is required.</p-message>}
+          </p-floatlabel>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <p-floatlabel variant="on">
+            <input pInputText type="text" id="username" formControlName="username"[invalid]="isInvalid('username')"/>
+            <label for="username">Usuario</label>
+            @if (isInvalid('username')) {
+            <p-message severity="error" size="small" variant="simple">username is required.</p-message>}
+          </p-floatlabel>
+        </div>
+
+
+
+        <div class="flex flex-col gap-1">
+          <p-floatlabel variant="on">
+            <p-password inputId="password" type="password" id="password" formControlName="password" [invalid]="isInvalid('password')" [feedback]="false"/>
+            <label for="password">Password</label>
+            @if (isInvalid('password')) {<p-message severity="error" size="small" variant="simple">Password is required.</p-message>}
+          </p-floatlabel>
+        </div>
+
+
+
+        <div class="flex items-center gap-4">
+          <p-button label="Cancel" variant="outlined" severity="danger" (onClick)="onCancel()" />
+          <p-button label="Sign-In" (onClick)="onSubmit()"/>
+        </div>
+        <p class="text-center text-lg"> With account?
+          <a routerLink="/login" class="text-sm text-indigo-600 hover:text-indigo-500">Sign In</a>
+        </p>
+      </form>
+    </div>
+  </div>
+</div>
+
+
